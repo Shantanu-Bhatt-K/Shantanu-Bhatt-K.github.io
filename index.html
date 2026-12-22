@@ -183,8 +183,8 @@
 
     <section class="deck" id="technical">
       <h2>Technical Projects</h2>
-      <div class="card-fan" data-count="4">
-        <article class="card" style="--step:-1.5; --depth:4; --delay:0.24s">
+      <div class="card-fan" data-count="6">
+        <article class="card" style="--step:-2.5; --depth:6; --delay:0.40s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/boids.webp" width="764" height="430" alt="Thousands of red boids forming a sphere" loading="lazy" decoding="async">
@@ -202,7 +202,7 @@
             </div>
           </div>
         </article>
-        <article class="card" style="--step:-0.5; --depth:3; --delay:0.16s">
+        <article class="card" style="--step:-1.5; --depth:5; --delay:0.32s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/domain-dash-clean.webp" width="792" height="430" alt="Ships flocking around a ringed planet on the Domain Dash menu" loading="lazy" decoding="async">
@@ -220,7 +220,43 @@
             </div>
           </div>
         </article>
-        <article class="card" style="--step:0.5; --depth:2; --delay:0.08s">
+        <article class="card" style="--step:-0.5; --depth:4; --delay:0.24s">
+          <div class="front">
+            <div class="media">
+              <img src="Img/cards/multiplayer-shooter.webp" width="640" height="492" alt="A glowing fire orb with trails circling it, and a sci-fi pistol, in an online shooter" loading="lazy" decoding="async">
+              <canvas data-video="Img/cards/multiplayer-shooter.mp4" width="640" height="492" aria-hidden="true"></canvas>
+            </div>
+            <h3>Multiplayer Shooter</h3>
+            <p class="tech">Unity, C#, Photon</p>
+            <button class="flip" type="button" aria-expanded="false" aria-label="About Multiplayer Shooter">About</button>
+          </div>
+          <div class="back">
+            <p>An online first-person shooter with rooms to create and join, wall running and a live scoreboard. I wrote the first version on UNet, Unity&rsquo;s old networking, then rebuilt it on Photon PUN 2. The ability orbs and their effects are made with Shader Graph and VFX Graph.</p>
+            <div class="links">
+              <a href="https://github.com/Shantanu-Bhatt-K/FPS-using-Photon-Net/tree/dev">Code</a>
+              <a href="https://github.com/Shantanu-Bhatt-K/FPS-using-unity-Net/tree/dev">UNet version</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" style="--step:0.5; --depth:3; --delay:0.16s">
+          <div class="front">
+            <div class="media">
+              <img src="Img/cards/state-machine-shooter.webp" width="640" height="492" alt="A first-person view of a pistol and white stairs in a grey-box test level" loading="lazy" decoding="async">
+              <canvas data-video="Img/cards/state-machine-shooter.mp4" width="640" height="492" aria-hidden="true"></canvas>
+            </div>
+            <h3>State Machine Shooter</h3>
+            <p class="tech">Unity and C#</p>
+            <button class="flip" type="button" aria-expanded="false" aria-label="About State Machine Shooter">About</button>
+          </div>
+          <div class="back">
+            <p>A first-person movement prototype built on a hierarchical state machine: grounded, jump and fall states each run their own idle, walk or run state inside them. It uses Unity physics, with coyote time, slope handling and separate drag for ground and air. The weapon recoil is procedural.</p>
+            <div class="links">
+              <a href="https://github.com/Shantanu-Bhatt-K/StateMachines/tree/dev">Code</a>
+              <a href="Img/StateMachineFPS.mp4">Full video</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" style="--step:1.5; --depth:2; --delay:0.08s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/rollercoaster.webp" width="783" height="430" alt="A cart on an orange rollercoaster track above the clouds" loading="lazy" decoding="async">
@@ -238,7 +274,7 @@
             </div>
           </div>
         </article>
-        <article class="card" style="--step:1.5; --depth:1; --delay:0.00s">
+        <article class="card" style="--step:2.5; --depth:1; --delay:0.00s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/falling-sand.webp" width="764" height="430" alt="Sand and water piling up in Falling Sand" loading="lazy" decoding="async">
@@ -258,7 +294,7 @@
       </div>
       <div class="turn">
         <button type="button" data-by="-1" aria-label="Previous card">&lt;</button>
-        <span aria-live="polite">1 / 4</span>
+        <span aria-live="polite">1 / 6</span>
         <button type="button" data-by="1" aria-label="Next card">&gt;</button>
       </div>
     </section>
