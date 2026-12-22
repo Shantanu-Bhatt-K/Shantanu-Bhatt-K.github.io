@@ -163,7 +163,8 @@ function startGame() {
     let paddleX = game.clientWidth / 2 - 40;
     let paddleVX = 0;
     let paddleOffset = 0;
-    let useMouseControl = false;
+    let playerControl = false;
+    let letGoTimer = 0;
 
 
   
@@ -174,9 +175,12 @@ function startGame() {
     generateTextPixels();
 
   
-    game.addEventListener("mouseenter", () => useMouseControl = true);
-    game.addEventListener("mouseleave", () => useMouseControl = false);
-    document.addEventListener("mousemove", handleMouseMove);
+    // Mouse or finger: the paddle follows it anywhere over the game.
+    // Swiping up or down still scrolls the page (touch-action in the CSS).
+    game.addEventListener("pointerdown", takePaddle);
+    game.addEventListener("pointermove", takePaddle);
+    game.addEventListener("pointerleave", letGo);
+    game.addEventListener("pointercancel", letGo);
   
     function createPaddle() {
       const paddle = document.createElement("div");
@@ -206,15 +210,25 @@ function startGame() {
       };
     }
   
-    function handleMouseMove(e) {
-      if (useMouseControl) {
-        const rect = game.getBoundingClientRect();
-        const relativeX = e.clientX - rect.left;
-        paddleX = Math.max(0, Math.min(game.clientWidth - paddle.offsetWidth, relativeX - paddle.offsetWidth / 2));
-        paddle.style.left = `${paddleX}px`;
-      }
+    function takePaddle(e) {
+      clearTimeout(letGoTimer);
+      playerControl = true;
+      if (e.pointerType !== "mouse") game.classList.add("touched");
+      const x = e.clientX - game.getBoundingClientRect().left - paddle.offsetWidth / 2;
+      paddleX = Math.max(0, Math.min(game.clientWidth - paddle.offsetWidth, x));
+      paddle.style.left = `${paddleX}px`;
     }
-  
+
+    // The paddle plays by itself again: at once when the mouse leaves, and
+    // after a short wait on touch, so lifting a finger does not lose the ball.
+    function letGo(e) {
+      clearTimeout(letGoTimer);
+      letGoTimer = setTimeout(() => {
+        playerControl = false;
+        paddleVX = 0;
+      }, e.pointerType === "mouse" ? 0 : 1500);
+    }
+
     function generateTextPixels() {
       nameLines.forEach((line, lineIndex) => {
         let totalWidth = 0;
@@ -260,11 +274,31 @@ function startGame() {
     let gameVisible = true;
     new IntersectionObserver(([entry]) => { gameVisible = entry.isIntersecting; }).observe(game);
 
-    function update() {
+    // Phones refresh at different rates (60, 90 or 120 times a second), so
+    // there the game runs at a steady 60 steps a second.
+    const stepTime = isNarrow ? 1000 / 60 : 0;
+    let lastTime = 0;
+    let waiting = 0;
+
+    function frame(now) {
+      requestAnimationFrame(frame);
       if (!gameVisible) {
-        requestAnimationFrame(update);
+        lastTime = now;
         return;
       }
+      if (!stepTime) {
+        update();
+        return;
+      }
+      waiting = Math.min(waiting + now - lastTime, 100);
+      lastTime = now;
+      while (waiting >= stepTime) {
+        update();
+        waiting -= stepTime;
+      }
+    }
+
+    function update() {
       // Every brick is gone: put the name back.
       if (pixels.length === 0) generateTextPixels();
 
@@ -363,7 +397,7 @@ function startGame() {
       const stiffness = 0.05;
       const damping = 0.7;
   
-      if (!useMouseControl) {
+      if (!playerControl) {
         const targetX = ballX + paddleOffset - paddle.offsetWidth / 2;
         let force = (targetX - paddleX) * stiffness;
         paddleVX = paddleVX * damping + force;
@@ -371,10 +405,11 @@ function startGame() {
         paddleX = Math.max(0, Math.min(game.clientWidth - paddle.offsetWidth, paddleX));
         paddle.style.left = `${paddleX}px`;
       }
-  
-      requestAnimationFrame(update);
     }
   
-    update();
+    requestAnimationFrame((now) => {
+      lastTime = now;
+      frame(now);
+    });
   }
   
