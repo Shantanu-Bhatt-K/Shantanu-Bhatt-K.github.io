@@ -135,23 +135,18 @@ h3 { font-weight: 700; }
 
 /* ---------- Cards: a fan on wide screens ---------- */
 .card-fan {
-  --w: calc(19 * var(--u));      /* card width */
-  --gap: calc(15 * var(--u));   /* distance between cards; less than --w, so they overlap */
-  --turn: 10deg;                  /* rotation per card */
-  --grow: 1.2;                   /* size of an opened card */
-  --lift: calc(3 * var(--u));
+  /* Every section uses the same card size, spacing and tilt. */
+  --w: calc(16 * var(--u));      /* card width */
+  --gap: calc(12.3 * var(--u));  /* distance between cards; less than --w, so they overlap */
+  --turn: 8deg;                  /* rotation per card */
+  --grow: 1.43;                  /* size of an opened card */
+  --lift: calc(6.5 * var(--u));
   position: relative;
-  height: calc(38 * var(--u));
+  height: calc(33 * var(--u));
   perspective: 1600px;
 }
-.card-fan[data-count="6"] {
-  --w: calc(14.6 * var(--u));
-  --gap: calc(11.6 * var(--u));
-  --turn: 8deg;
-  --grow: 1.56;
-  --lift: calc(8 * var(--u));
-  height: calc(36 * var(--u));
-}
+/* Six cards reach further round, so the outer ones hang lower. */
+.card-fan[data-count="6"] { height: calc(39 * var(--u)); }
 .card {
   position: absolute;
   top: calc(3 * var(--u));
@@ -191,18 +186,18 @@ h3 { font-weight: 700; }
   color: #000;
   text-align: center;
 }
-.media { position: relative; flex: 0 0 58%; width: 100%; background: #000; }
+.media { position: relative; flex: 0 0 55%; width: 100%; background: #000; }
 .media img, .media canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .media img { z-index: 1; transition: opacity 0.4s ease; }  /* fades away once the clip is playing */
 .media.playing img { opacity: 0; }
-.card h3 { margin: calc(0.7 * var(--u)) 6px calc(0.3 * var(--u)); font-size: calc(1.15 * var(--v)); line-height: 1.2; }
-.card .tech { margin: 0; padding: 0 6px; font-family: var(--read); font-size: calc(1.35 * var(--v)); line-height: 1.05; }
+.card h3 { margin: calc(0.7 * var(--u)) 0 calc(0.2 * var(--u)); font-size: calc(1.05 * var(--v)); line-height: 1.15; }
+.card .tech { margin: 0; font-family: var(--read); font-size: calc(1.3 * var(--v)); line-height: 1; }
 /* The card on the left covers a strip of this one, so centre the text in the rest. */
-.card h3, .card .tech { max-width: calc(var(--gap) - 6px); }
+.card h3, .card .tech { max-width: calc(var(--gap) - 0.6 * var(--u)); }
 .card:not(:first-child) :is(h3, .tech, .flip) { position: relative; left: calc((var(--w) - var(--gap)) / 2); }
 .flip {
   margin: auto 0 calc(0.8 * var(--u));
-  padding: calc(0.25 * var(--u)) calc(0.9 * var(--u));
+  padding: calc(0.2 * var(--u)) calc(0.9 * var(--u));
   border: 2px solid #000;
   background: none;
   color: #000;
@@ -297,7 +292,7 @@ h3 { font-weight: 700; }
   .card-fan.fan-open .card.active { transform: scale(var(--grow)) rotateY(180deg); transform-origin: 50% 50%; }
   .card h3 { margin: 12px 10px 4px; font-size: 1rem; }
   .card .tech { font-size: 1.2rem; }
-  .card h3, .card .tech { max-width: none; }
+  .card h3, .card .tech { max-width: none; padding: 0 6px; }
   .card:not(:first-child) :is(h3, .tech, .flip) { left: 0; }
   .card .front, .card .back { border-radius: 20px; }
   .flip { margin-bottom: 12px; padding: 5px 14px; font-size: 0.8rem; }
