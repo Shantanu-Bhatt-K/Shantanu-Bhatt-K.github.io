@@ -193,9 +193,8 @@ h3 { font-weight: 700; }
 .media.playing img { opacity: 0; }
 .card h3 { margin: calc(0.7 * var(--u)) 0 calc(0.2 * var(--u)); font-size: calc(1.05 * var(--v)); line-height: 1.15; }
 .card .tech { margin: 0; font-family: var(--read); font-size: calc(1.3 * var(--v)); line-height: 1; }
-/* The card on the left covers a strip of this one, so centre the text in the rest. */
+/* Text is centred on the whole card; the edge of a long line may sit under the next card until you hover. */
 .card h3, .card .tech { max-width: calc(var(--gap) - 0.6 * var(--u)); }
-.card:not(:first-child) :is(h3, .tech, .flip) { position: relative; left: calc((var(--w) - var(--gap)) / 2); }
 .flip {
   margin: auto 0 calc(0.8 * var(--u));
   padding: calc(0.2 * var(--u)) calc(0.9 * var(--u));
@@ -294,7 +293,6 @@ h3 { font-weight: 700; }
   .card h3 { margin: 12px 10px 4px; font-size: 1rem; }
   .card .tech { font-size: 1.2rem; }
   .card h3, .card .tech { max-width: none; padding: 0 6px; }
-  .card:not(:first-child) :is(h3, .tech, .flip) { left: 0; }
   .card .front, .card .back { border-radius: 20px; }
   .flip { margin-bottom: 12px; padding: 5px 14px; font-size: 0.8rem; }
   .card .back {
