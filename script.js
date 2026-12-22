@@ -253,6 +253,7 @@ function startGame() {
     function showScore() {
       scoreText.textContent = `Score ${score}`;
       scoreText.hidden = !playing;
+      game.classList.toggle("playing", playing);  // hides the "Drag to play" hint
     }
 
     function stopPlaying() {

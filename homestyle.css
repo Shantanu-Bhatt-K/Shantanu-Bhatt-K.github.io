@@ -104,6 +104,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); out
     transition: opacity 0.4s ease;
   }
   #game.touched::after { opacity: 0; }
+  #game.playing::after { display: none; }  /* the score takes its place */
 }
 .pixel { position: absolute; background: var(--yellow); }
 .ball { position: absolute; border-radius: 50%; background: rgb(0, 183, 255); }
