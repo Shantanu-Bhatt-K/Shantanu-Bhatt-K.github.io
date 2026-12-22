@@ -56,7 +56,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); out
 .top-nav a:hover { color: var(--yellow); }
 .top-icons { display: flex; align-items: center; gap: 15px; }
 .top-icons a { display: flex; }
-.top-icons .mail { padding: 5px 12px; background: var(--yellow); color: #000; text-decoration: none; font-size: 1rem; }
+.top-icons .mail { padding: 5px 12px; background: var(--yellow); color: #000; text-decoration: none; font-size: 1rem; white-space: nowrap; }
 .top-icons .mail:hover { background: #fff; }
 
 /* ---------- Header game ---------- */
@@ -285,6 +285,9 @@ h3 { font-weight: 700; }
 /* ---------- Tablets and phones: a row of readable cards you swipe ---------- */
 @media (max-width: 1100px) {
   html, body { height: auto; overflow: visible; }
+  html { scroll-padding-top: 50px; }
+  .top-nav { gap: 4px 16px; }
+  .top-nav a { font-size: 0.9rem; }
   body { width: auto; perspective: none; overflow-x: hidden; }
   .section1 { height: 42vh; height: 42svh; min-height: 260px; overflow: hidden; }
   .section1::before { transform: scale(2.2) translateY(6%); }
@@ -342,11 +345,15 @@ h3 { font-weight: 700; }
   .card .back .links a { padding: 10px 14px; font-size: 0.9rem; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 780px) {
+  html { scroll-padding-top: 0; }
   .top-bar { position: relative; flex-direction: column-reverse; padding: 10px 12px 6px; gap: 4px; }
   .top-nav { justify-content: center; gap: 0 13px; }
   .top-nav a { font-size: 0.8rem; padding: 10px 0; }
   .top-icons { gap: 24px; }
+}
+
+@media (max-width: 640px) {
   h2 { font-size: 24px; }
   .job { grid-template-columns: 1fr; }
   .job > *, .job .when { grid-column: 1; grid-row: auto; }
