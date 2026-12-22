@@ -36,24 +36,54 @@ function watchFans() {
   document.querySelectorAll(".card-fan").forEach(fan => seen.observe(fan));
 }
 
-// Videos load only when they are about to play: on hover on wide screens,
-// and when the card is in view on phones and tablets. The web project
-// video plays when it is in view on every screen.
+// Clips load only when they are about to play: on hover on wide screens,
+// and when the card is in view on phones and tablets. The web project clip
+// plays when it is in view on every screen.
+// Each clip is drawn onto a canvas and its <video> never joins the page, so
+// browsers such as Opera don't put their own pop-out buttons over it.
+const clips = new Map();
+
+function getClip(media) {
+  if (clips.has(media)) return clips.get(media);
+  const canvas = media.querySelector("canvas");
+  if (!canvas) return null;
+
+  const video = document.createElement("video");
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.src = canvas.dataset.video;
+
+  const pen = canvas.getContext("2d");
+  const nextFrame = video.requestVideoFrameCallback
+    ? (draw) => video.requestVideoFrameCallback(draw)
+    : (draw) => requestAnimationFrame(draw);
+  let drawing = false;
+  function draw() {
+    if (video.readyState >= 2) {
+      pen.drawImage(video, 0, 0, canvas.width, canvas.height);
+      if (!video.paused) media.classList.add("playing");
+    }
+    drawing = !video.paused;
+    if (drawing) nextFrame(draw);
+  }
+  video.addEventListener("playing", () => {
+    if (!drawing) draw();
+  });
+
+  clips.set(media, video);
+  return video;
+}
 function playVideo(media) {
-  const video = media.querySelector("video");
-  if (!video) return;
-  if (!video.src) video.src = video.dataset.src;
-  video.play().catch(() => {});
+  const video = getClip(media);
+  if (video) video.play().catch(() => {});
 }
 function stopVideo(media) {
-  const video = media.querySelector("video");
+  const video = clips.get(media);
   if (!video) return;
   video.pause();
   media.classList.remove("playing");
 }
-document.querySelectorAll(".media video").forEach(video => {
-  video.addEventListener("playing", () => video.parentElement.classList.add("playing"));
-});
 
 const inView = new IntersectionObserver((entries) => {
   entries.forEach(({ intersectionRatio, target }) => {

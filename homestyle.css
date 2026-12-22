@@ -28,6 +28,7 @@ body {
   transform-style: preserve-3d;
   overflow-x: hidden;
   overflow-y: scroll;
+  scroll-padding-top: 50px;
   scrollbar-width: none;
 }
 body.loading { overflow: hidden; }
@@ -40,8 +41,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); out
 
 /* ---------- Top bar ---------- */
 .top-bar {
-  position: relative;
-  z-index: 10;
+  position: sticky;  /* the menu and Email button stay on screen */
+  top: 0;
+  z-index: 200;
   min-height: 50px;
   padding: 0 16px;
   display: flex;
@@ -54,6 +56,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); out
 .top-nav a:hover { color: var(--yellow); }
 .top-icons { display: flex; align-items: center; gap: 15px; }
 .top-icons a { display: flex; }
+.top-icons .mail { padding: 5px 12px; background: var(--yellow); color: #000; text-decoration: none; font-size: 1rem; }
+.top-icons .mail:hover { background: #fff; }
 
 /* ---------- Header game ---------- */
 .section1 { position: relative; width: 100%; height: 50vh; transform-style: preserve-3d; }
@@ -70,7 +74,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); out
 .ball { position: absolute; border-radius: 50%; background: rgb(0, 183, 255); }
 .paddle { position: absolute; bottom: 10px; width: 80px; height: 12px; background: #fff; border-radius: 6px; }
 
-/* ---------- Intro, footer and buttons ---------- */
+/* ---------- Intro and buttons ---------- */
 .intro { position: relative; z-index: 2; background: #000; text-align: center; padding: 28px 16px 36px; }
 .intro-line { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -94,20 +98,21 @@ h3 { font-weight: 700; }
 /* ---------- Cards: a fan on wide screens ---------- */
 .card-fan {
   --w: calc(19 * var(--u));      /* card width */
-  --gap: calc(19.6 * var(--u));  /* distance between cards */
+  --gap: calc(15.8 * var(--u));  /* distance between cards; less than --w, so they overlap */
   --turn: 8deg;                  /* rotation per card */
   --grow: 1.2;                   /* size of an opened card */
   --lift: calc(3 * var(--u));
   position: relative;
-  height: calc(39 * var(--u));
+  height: calc(37 * var(--u));
   perspective: 1600px;
 }
 .card-fan[data-count="6"] {
   --w: calc(14.6 * var(--u));
-  --gap: calc(14.8 * var(--u));
+  --gap: calc(12.2 * var(--u));
   --turn: 6deg;
   --grow: 1.56;
   --lift: calc(8 * var(--u));
+  height: calc(35 * var(--u));
 }
 .card {
   position: absolute;
@@ -149,11 +154,13 @@ h3 { font-weight: 700; }
   box-shadow: 0 0 0 1px #3a3a3a;  /* shows the edge of cards with a black picture */
 }
 .media { position: relative; flex: 0 0 58%; width: 100%; background: #000; }
-.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.media img { transition: opacity 0.4s ease; }
+.media img, .media canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media img { z-index: 1; transition: opacity 0.4s ease; }  /* fades away once the clip is playing */
 .media.playing img { opacity: 0; }
 .card h3 { margin: calc(0.7 * var(--u)) 6px calc(0.3 * var(--u)); font-size: calc(1.15 * var(--v)); line-height: 1.2; }
 .card .tech { margin: 0; padding: 0 6px; font-family: var(--read); font-size: calc(0.92 * var(--v)); line-height: 1.3; }
+/* Keep the text clear of the edge that the next card covers. */
+.card h3, .card .tech { max-width: calc(100% - 2 * (var(--w) - var(--gap))); }
 .flip {
   margin: auto 0 calc(0.8 * var(--u));
   padding: calc(0.25 * var(--u)) calc(0.9 * var(--u));
@@ -320,6 +327,7 @@ h3 { font-weight: 700; }
   .media { flex: none; aspect-ratio: 16 / 9; }
   .card h3 { margin: 14px 12px 4px; font-size: 1rem; }
   .card .tech { font-size: 0.85rem; }
+  .card h3, .card .tech { max-width: none; }
   .flip { display: none; }
   .card .back {
     flex: 1;
@@ -335,10 +343,10 @@ h3 { font-weight: 700; }
 }
 
 @media (max-width: 640px) {
-  .top-bar { flex-direction: column-reverse; padding: 10px 12px 6px; gap: 4px; }
+  .top-bar { position: relative; flex-direction: column-reverse; padding: 10px 12px 6px; gap: 4px; }
   .top-nav { justify-content: center; gap: 0 13px; }
   .top-nav a { font-size: 0.8rem; padding: 10px 0; }
-  .top-icons { gap: 26px; }
+  .top-icons { gap: 24px; }
   h2 { font-size: 24px; }
   .job { grid-template-columns: 1fr; }
   .job > *, .job .when { grid-column: 1; grid-row: auto; }
