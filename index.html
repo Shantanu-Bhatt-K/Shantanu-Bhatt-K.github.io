@@ -24,7 +24,7 @@
 
   <link rel="preload" href="fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="homestyle.css?v=11">
+  <link rel="stylesheet" href="homestyle.css?v=12">
   <noscript><style>#loader-overlay{display:none} .card{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -68,7 +68,6 @@
 
     <section class="deck" id="games">
       <h2>Games</h2>
-      <p class="swipe">Swipe to see all 6</p>
       <div class="card-fan" data-count="6">
         <article class="card" style="--step:-2.5; --depth:6; --delay:0.40s">
           <div class="front">
@@ -175,11 +174,15 @@
           </div>
         </article>
       </div>
+      <div class="turn">
+        <button type="button" data-by="-1" aria-label="Previous card">&lt;</button>
+        <span aria-live="polite">1 / 6</span>
+        <button type="button" data-by="1" aria-label="Next card">&gt;</button>
+      </div>
     </section>
 
     <section class="deck" id="technical">
       <h2>Technical Projects</h2>
-      <p class="swipe">Swipe to see all 4</p>
       <div class="card-fan" data-count="4">
         <article class="card" style="--step:-1.5; --depth:4; --delay:0.24s">
           <div class="front">
@@ -253,11 +256,15 @@
           </div>
         </article>
       </div>
+      <div class="turn">
+        <button type="button" data-by="-1" aria-label="Previous card">&lt;</button>
+        <span aria-live="polite">1 / 4</span>
+        <button type="button" data-by="1" aria-label="Next card">&gt;</button>
+      </div>
     </section>
 
     <section class="deck" id="shaders">
       <h2>Shaders and Rendering</h2>
-      <p class="swipe">Swipe to see all 4</p>
       <div class="card-fan" data-count="4">
         <article class="card" style="--step:-1.5; --depth:4; --delay:0.24s">
           <div class="front">
@@ -328,6 +335,11 @@
           </div>
         </article>
       </div>
+      <div class="turn">
+        <button type="button" data-by="-1" aria-label="Previous card">&lt;</button>
+        <span aria-live="polite">1 / 4</span>
+        <button type="button" data-by="1" aria-label="Next card">&gt;</button>
+      </div>
     </section>
 
     <section class="plain" id="web">
@@ -370,6 +382,6 @@
     <div id="loader"><div id="loadingBar"></div></div>
   </div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@ const loadingBar = document.getElementById("loadingBar");
 const game = document.getElementById("game");
 const loaderOverlay = document.getElementById("loader-overlay");
 const cards = document.querySelectorAll(".card");
-const swipeLayout = window.matchMedia("(max-width: 1100px)");
+const handLayout = window.matchMedia("(max-width: 1100px)");
 const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.body.classList.add("loading");
@@ -37,7 +37,7 @@ function watchFans() {
 }
 
 // Clips load only when they are about to play: on hover on wide screens,
-// and when the card is in view on phones and tablets. The web project clip
+// and for the front card of a hand on phones and tablets. The web project clip
 // plays when it is in view on every screen.
 // Each clip is drawn onto a canvas and its <video> never joins the page, so
 // browsers such as Opera don't put their own pop-out buttons over it.
@@ -88,7 +88,6 @@ function stopVideo(media) {
 const inView = new IntersectionObserver((entries) => {
   entries.forEach(({ intersectionRatio, target }) => {
     if (lessMotion.matches) return;
-    if (!swipeLayout.matches && target.closest(".card")) return;
     if (intersectionRatio >= 0.7) playVideo(target);
     else stopVideo(target);
   });
@@ -106,11 +105,10 @@ function setActive(card) {
 
 cards.forEach(card => {
   const media = card.querySelector(".media");
-  inView.observe(media);
-  card.addEventListener("mouseenter", () => { if (!swipeLayout.matches) playVideo(media); });
-  card.addEventListener("mouseleave", () => { if (!swipeLayout.matches) stopVideo(media); });
+  card.addEventListener("mouseenter", () => { if (!handLayout.matches) playVideo(media); });
+  card.addEventListener("mouseleave", () => { if (!handLayout.matches) stopVideo(media); });
   card.addEventListener("click", (e) => {
-    if (swipeLayout.matches || e.target.closest("a")) return;
+    if (e.target.closest("a")) return;
     e.stopPropagation();
     setActive(card.classList.contains("active") ? null : card);
   });
@@ -122,6 +120,135 @@ document.body.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") setActive(null);
+});
+
+// Phones and tablets: each fan becomes a hand of cards. One card is at the
+// front, and swiping turns the hand. It goes round, so there are always cards
+// on both sides.
+document.querySelectorAll(".card-fan").forEach(fan => {
+  const hand = [...fan.querySelectorAll(".card")];
+  const n = hand.length;
+  const turn = fan.parentElement.querySelector(".turn");
+  const count = turn.querySelector("span");
+  let pos = 0;        // which card is at the front; between two cards while turning
+  let spread = 0;     // 0 is a closed deck, 1 is the open hand
+  let onScreen = false;
+  let moving = 0;
+  let drag = null;
+  let dragged = false;
+
+  const wrap = (i) => ((i % n) + n) % n;
+  const frontCard = () => hand[wrap(Math.round(pos))];
+
+  function place() {
+    hand.forEach((card, i) => {
+      let d = wrap(i - pos);
+      if (d > n / 2) d -= n;
+      const away = Math.abs(d);
+      card.style.setProperty("--d", (d * spread).toFixed(3));
+      card.style.setProperty("--z", 100 - Math.round(away * 10));
+      card.style.setProperty("--o", Math.max(0, Math.min(1, (n / 2 - 0.1 - away) * 2)).toFixed(2));
+    });
+  }
+
+  function settle() {
+    const front = frontCard();
+    count.textContent = `${hand.indexOf(front) + 1} / ${n}`;
+    hand.forEach(card => {
+      const isFront = card === front;
+      card.inert = handLayout.matches && !isFront;
+      if (!handLayout.matches) return;
+      const media = card.querySelector(".media");
+      if (isFront && onScreen && !lessMotion.matches) playVideo(media);
+      else stopVideo(media);
+    });
+  }
+
+  function animate(change, time, done) {
+    cancelAnimationFrame(moving);
+    if (lessMotion.matches) time = 0;
+    const start = performance.now();
+    (function step(now) {
+      const t = time ? Math.min(1, Math.max(0, now - start) / time) : 1;
+      change(1 - (1 - t) ** 3);
+      place();
+      if (t < 1) moving = requestAnimationFrame(step);
+      else if (done) done();
+    })(start);
+  }
+
+  function goTo(target) {
+    if (hand.some(c => c.classList.contains("active"))) setActive(null);
+    const from = pos;
+    animate(t => { pos = from + (target - from) * t; }, 320, () => {
+      pos = wrap(target);
+      settle();
+    });
+  }
+
+  fan.addEventListener("pointerdown", (e) => {
+    if (!handLayout.matches || e.button) return;
+    dragged = false;
+    drag = { x: e.clientX, time: e.timeStamp, pos, lastX: e.clientX, speed: 0 };
+  });
+  fan.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!dragged) {
+      if (Math.abs(dx) < 8) return;
+      dragged = true;
+      cancelAnimationFrame(moving);
+      drag.pos = pos;
+      drag.x = e.clientX;
+      fan.setPointerCapture(e.pointerId);
+      setActive(null);
+      return;
+    }
+    const gap = Math.max(1, e.timeStamp - drag.time);
+    drag.speed = 0.6 * drag.speed + 0.4 * (e.clientX - drag.lastX) / gap;
+    drag.lastX = e.clientX;
+    drag.time = e.timeStamp;
+    pos = drag.pos - dx / (hand[0].offsetWidth * 0.8);
+    place();
+  });
+  function drop(e) {
+    if (!drag) return;
+    const { speed, pos: from } = drag;
+    drag = null;
+    if (!dragged) return;
+    const flick = e.timeStamp && Math.abs(speed) > 0.3 ? -Math.sign(speed) * 0.5 : 0;
+    const target = Math.round(pos + flick);
+    goTo(Math.max(Math.round(from) - 2, Math.min(Math.round(from) + 2, target)));
+  }
+  fan.addEventListener("pointerup", drop);
+  fan.addEventListener("pointercancel", drop);
+  fan.addEventListener("dragstart", (e) => e.preventDefault());
+
+  // A swipe is not a tap. A tap beside the front card brings that side forward.
+  fan.addEventListener("click", (e) => {
+    if (!handLayout.matches) return;
+    if (dragged) {
+      dragged = false;
+      e.stopPropagation();
+      e.preventDefault();
+    } else if (!e.target.closest(".card")) {
+      const middle = fan.getBoundingClientRect().left + fan.clientWidth / 2;
+      goTo(Math.round(pos) + (e.clientX < middle ? -1 : 1));
+    }
+  }, true);
+  turn.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (button) goTo(Math.round(pos) + Number(button.dataset.by));
+  });
+
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    if (onScreen && spread === 0) animate(t => { spread = t; }, 600, settle);
+    else settle();
+  }, { threshold: 0.4 }).observe(fan);
+  handLayout.addEventListener("change", settle);
+  place();
+  settle();
 });
 
 function startGame() {
