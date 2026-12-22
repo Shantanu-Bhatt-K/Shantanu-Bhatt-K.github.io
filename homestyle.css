@@ -136,21 +136,21 @@ h3 { font-weight: 700; }
 /* ---------- Cards: a fan on wide screens ---------- */
 .card-fan {
   --w: calc(19 * var(--u));      /* card width */
-  --gap: calc(15.8 * var(--u));  /* distance between cards; less than --w, so they overlap */
-  --turn: 8deg;                  /* rotation per card */
+  --gap: calc(15 * var(--u));   /* distance between cards; less than --w, so they overlap */
+  --turn: 10deg;                  /* rotation per card */
   --grow: 1.2;                   /* size of an opened card */
   --lift: calc(3 * var(--u));
   position: relative;
-  height: calc(37 * var(--u));
+  height: calc(38 * var(--u));
   perspective: 1600px;
 }
 .card-fan[data-count="6"] {
   --w: calc(14.6 * var(--u));
-  --gap: calc(12.2 * var(--u));
-  --turn: 6deg;
+  --gap: calc(11.6 * var(--u));
+  --turn: 8deg;
   --grow: 1.56;
   --lift: calc(8 * var(--u));
-  height: calc(35 * var(--u));
+  height: calc(36 * var(--u));
 }
 .card {
   position: absolute;
@@ -197,8 +197,9 @@ h3 { font-weight: 700; }
 .media.playing img { opacity: 0; }
 .card h3 { margin: calc(0.7 * var(--u)) 6px calc(0.3 * var(--u)); font-size: calc(1.15 * var(--v)); line-height: 1.2; }
 .card .tech { margin: 0; padding: 0 6px; font-family: var(--read); font-size: calc(1.35 * var(--v)); line-height: 1.05; }
-/* Keep the text clear of the edge that the next card covers. */
-.card h3, .card .tech { max-width: calc(100% - 2 * (var(--w) - var(--gap))); }
+/* The card on the left covers a strip of this one, so centre the text in the rest. */
+.card h3, .card .tech { max-width: calc(var(--gap) - 6px); }
+.card:not(:first-child) :is(h3, .tech, .flip) { position: relative; left: calc((var(--w) - var(--gap)) / 2); }
 .flip {
   margin: auto 0 calc(0.8 * var(--u));
   padding: calc(0.25 * var(--u)) calc(0.9 * var(--u));
@@ -297,6 +298,8 @@ h3 { font-weight: 700; }
   .card h3 { margin: 12px 10px 4px; font-size: 1rem; }
   .card .tech { font-size: 1.2rem; }
   .card h3, .card .tech { max-width: none; }
+  .card:not(:first-child) :is(h3, .tech, .flip) { left: 0; }
+  .card .front, .card .back { border-radius: 20px; }
   .flip { margin-bottom: 12px; padding: 5px 14px; font-size: 0.8rem; }
   .card .back {
     gap: 14px;
