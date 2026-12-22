@@ -166,6 +166,22 @@ function startGame() {
     let playerControl = false;
     let letGoTimer = 0;
 
+    // The paddle plays by itself until someone takes it. Their game starts at
+    // their first hit, and ends when they miss.
+    let playing = false;
+    let isOver = false;
+    let score = 0;
+    let idleTimer = 0;
+    const POINTS_PER_BRICK = 10;
+    const scoreText = document.getElementById("score");
+    const overScreen = document.getElementById("game-over");
+    const finalScore = document.getElementById("final-score");
+    document.getElementById("replay").addEventListener("click", () => {
+      resetGame();
+      playing = true;
+      showScore();
+    });
+
 
   
     const paddle = createPaddle();
@@ -200,7 +216,7 @@ function startGame() {
     }
   
     function launchBall() {
-      const angle = -Math.random() * Math.PI;
+      const angle = -Math.PI * (0.25 + Math.random() * 0.5);
       const speed = 4;
       return {
         vx: speed * Math.cos(angle),
@@ -211,7 +227,9 @@ function startGame() {
     }
   
     function takePaddle(e) {
+      if (isOver) return;
       clearTimeout(letGoTimer);
+      clearTimeout(idleTimer);
       playerControl = true;
       if (e.pointerType !== "mouse") game.classList.add("touched");
       const x = e.clientX - game.getBoundingClientRect().left - paddle.offsetWidth / 2;
@@ -226,7 +244,47 @@ function startGame() {
       letGoTimer = setTimeout(() => {
         playerControl = false;
         paddleVX = 0;
-      }, e.pointerType === "mouse" ? 0 : 1500);
+        // Nobody has come back: end their game quietly.
+        clearTimeout(idleTimer);
+        if (!isOver) idleTimer = setTimeout(stopPlaying, 10000);
+      }, e.pointerType === "mouse" ? 0 : 500);
+    }
+
+    function showScore() {
+      scoreText.textContent = `Score ${score}`;
+      scoreText.hidden = !playing;
+    }
+
+    function stopPlaying() {
+      playing = false;
+      score = 0;
+      showScore();
+      game.classList.remove("touched");
+    }
+
+    function gameOver() {
+      isOver = true;
+      playerControl = false;
+      clearTimeout(letGoTimer);
+      finalScore.textContent = `Score ${score}`;
+      scoreText.hidden = true;
+      ball.hidden = true;
+      overScreen.hidden = false;
+      // Don't leave the name covered if nobody presses Replay.
+      idleTimer = setTimeout(resetGame, 10000);
+    }
+
+    function resetGame() {
+      clearTimeout(idleTimer);
+      isOver = false;
+      overScreen.hidden = true;
+      ball.hidden = false;
+      stopPlaying();
+      pixels.forEach(p => p.remove());
+      pixels.length = 0;
+      generateTextPixels();
+      paddleVX = 0;
+      ({ vx, vy, ballX, ballY } = launchBall());
     }
 
     function generateTextPixels() {
@@ -282,7 +340,7 @@ function startGame() {
 
     function frame(now) {
       requestAnimationFrame(frame);
-      if (!gameVisible) {
+      if (!gameVisible || isOver) {
         lastTime = now;
         return;
       }
@@ -315,6 +373,10 @@ function startGame() {
       if (ballY < 0) vy *= -1;
   
       if (ballY > game.clientHeight - ballSize) {
+        if (playing && playerControl) {
+          gameOver();
+          return;
+        }
         ({ vx, vy, ballX, ballY } = launchBall());
       }
   
@@ -362,6 +424,15 @@ function startGame() {
           const speed = Math.sqrt(vx * vx + vy * vy);
           vx = (normalX / magnitude) * speed;
           vy = (normalY / magnitude) * speed;
+          // Keep it moving up or down, so it can't bounce from side to side forever.
+          if (Math.abs(vy) < speed * 0.25) {
+            vy = (vy < 0 ? -1 : 1) * speed * 0.25;
+            vx = Math.sign(vx) * Math.sqrt(speed * speed - vy * vy);
+          }
+        }
+        if (playing && playerControl) {
+          score += hits * POINTS_PER_BRICK;
+          showScore();
         }
       }
   
@@ -380,6 +451,10 @@ function startGame() {
       ballRect.left < paddleRect.right &&
       ballRect.top < paddleRect.bottom
     ) {
+      if (playerControl && !playing) {
+        playing = true;
+        showScore();
+      }
       paddleOffset = (Math.random() - 0.5) * 40;
       const paddleCenter = paddleX + paddle.offsetWidth / 2;
       const hitPos = (ballX + 6 - paddleCenter) / (paddle.offsetWidth / 2);

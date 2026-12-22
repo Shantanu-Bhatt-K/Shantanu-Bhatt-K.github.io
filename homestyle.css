@@ -75,6 +75,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); out
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 #game > * { pointer-events: none; }
+#game [hidden] { display: none; }
+#score {
+  position: absolute; top: 12px; left: 0; right: 0; margin: 0; z-index: 1;
+  text-align: center; font-size: 1rem; color: #fff;
+}
+#game-over {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+#game-over p { margin: 0; font-size: 40px; line-height: 1; }
+#game-over #final-score { font-size: 24px; color: var(--yellow); }
+#replay {
+  pointer-events: auto;
+  margin-top: 6px; padding: 12px 24px;
+  border: 0; background: var(--yellow); color: #000;
+  font-family: var(--pixel); font-size: 1rem; cursor: pointer;
+}
+#replay:hover { background: #fff; }
 /* Shown on touch screens until the first touch. */
 @media (pointer: coarse) {
   #game::after {
