@@ -1,58 +1,99 @@
 const loadingBar = document.getElementById("loadingBar");
-const loader = document.getElementById("loader");
 const game = document.getElementById("game");
 const loaderOverlay = document.getElementById("loader-overlay");
-const home = document.getElementById("HomePage");
+const cards = document.querySelectorAll(".card");
+const swipeLayout = window.matchMedia("(max-width: 1100px)");
+const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.body.classList.add("loading");
 
-
 setTimeout(() => {
   loadingBar.style.width = "100%";
-}, 100);
+}, 30);
 
 setTimeout(() => {
   loaderOverlay.classList.add("fade-out");
+  document.body.classList.remove("loading");
   game.style.display = "block";
   startGame();
-  AnimateCards();
+  watchFans();
   setTimeout(() => {
     loaderOverlay.style.display = "none";
-    document.body.classList.remove("loading");
-  }, 500);
-}, 2100);
+  }, 300);
+}, 550);
 
-const cards = document.querySelectorAll(".card");
+// Deal each fan of cards when it first scrolls into view.
+function watchFans() {
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      seen.unobserve(target);
+      target.classList.add("fan-open");
+      // Drop the dealing delay afterwards, so hover and flip respond at once.
+      setTimeout(() => target.classList.add("settled"), 1100);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".card-fan").forEach(fan => seen.observe(fan));
+}
 
-function AnimateCards()
-{
-  const fans = document.querySelectorAll('.card-fan');
-  fans.forEach(fan => {
-    fan.classList.add('fan-open');
+// Videos load only when they are about to play: on hover on wide screens,
+// and when the card is in view on phones and tablets. The web project
+// video plays when it is in view on every screen.
+function playVideo(media) {
+  const video = media.querySelector("video");
+  if (!video) return;
+  if (!video.src) video.src = video.dataset.src;
+  video.play().catch(() => {});
+}
+function stopVideo(media) {
+  const video = media.querySelector("video");
+  if (!video) return;
+  video.pause();
+  media.classList.remove("playing");
+}
+document.querySelectorAll(".media video").forEach(video => {
+  video.addEventListener("playing", () => video.parentElement.classList.add("playing"));
+});
+
+const inView = new IntersectionObserver((entries) => {
+  entries.forEach(({ intersectionRatio, target }) => {
+    if (lessMotion.matches) return;
+    if (!swipeLayout.matches && target.closest(".card")) return;
+    if (intersectionRatio >= 0.7) playVideo(target);
+    else stopVideo(target);
   });
+}, { threshold: [0, 0.7] });
 
-    // Remove fan-in delay after animation completes (600ms animation + 400ms max delay)
-    setTimeout(() => {
-      cards.forEach(card => {
-        card.style.transitionDelay = '0s';
-      });
-    }, 1000);
-};
+document.querySelectorAll(".panel .media").forEach(media => inView.observe(media));
+
+function setActive(card) {
+  cards.forEach(c => {
+    const on = c === card;
+    c.classList.toggle("active", on);
+    c.querySelector(".flip").setAttribute("aria-expanded", on);
+  });
+}
 
 cards.forEach(card => {
-    card.addEventListener('click', (e) => {
-      e.stopPropagation();
-      cards.forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-    });
+  const media = card.querySelector(".media");
+  inView.observe(media);
+  card.addEventListener("mouseenter", () => { if (!swipeLayout.matches) playVideo(media); });
+  card.addEventListener("mouseleave", () => { if (!swipeLayout.matches) stopVideo(media); });
+  card.addEventListener("click", (e) => {
+    if (swipeLayout.matches || e.target.closest("a")) return;
+    e.stopPropagation();
+    setActive(card.classList.contains("active") ? null : card);
   });
+});
 
-  // Click outside to reset
-  document.body.addEventListener('click', (e) => {
-    if (!e.target.closest('.card')) {
-      cards.forEach(c => c.classList.remove('active'));
-    }
-  });
+// Click outside a card, or press Escape, to turn it back.
+document.body.addEventListener("click", (e) => {
+  if (!e.target.closest(".card")) setActive(null);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setActive(null);
+});
+
 function startGame() {
     const letters = {
       "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -185,7 +226,18 @@ function startGame() {
   
     
   
+    // Pause the game while it is scrolled out of view.
+    let gameVisible = true;
+    new IntersectionObserver(([entry]) => { gameVisible = entry.isIntersecting; }).observe(game);
+
     function update() {
+      if (!gameVisible) {
+        requestAnimationFrame(update);
+        return;
+      }
+      // Every brick is gone: put the name back.
+      if (pixels.length === 0) generateTextPixels();
+
       ballX += vx;
       ballY += vy;
   

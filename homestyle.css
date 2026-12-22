@@ -1,422 +1,349 @@
-html {
-    height: 100vh;
-    overflow: hidden;
+@font-face { font-family: "Silkscreen"; font-weight: 400; font-display: swap; src: url("fonts/silkscreen.woff2") format("woff2"); }
+@font-face { font-family: "Silkscreen"; font-weight: 700; font-display: swap; src: url("fonts/silkscreen-bold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url("fonts/jetbrains-mono-bold.woff2") format("woff2"); }
+
+:root {
+  --yellow: rgb(255, 221, 0);
+  --pixel: "Silkscreen", "Arial Narrow", Arial, sans-serif;
+  --read: "JetBrains Mono", Consolas, Menlo, monospace;
+  /* Card sizes scale with the window, up to a limit on very wide screens. */
+  --u: min(1vw, 18px);
+  /* Text on the cards never gets smaller than this allows. */
+  --v: max(var(--u), 11.5px);
 }
+
+* { box-sizing: border-box; }
+
+/* The body is the scroller, so the planet can sit behind it in 3D (parallax). */
+html { height: 100vh; overflow: hidden; }
 body {
-    background: #111;
-    margin: 0;
-    font-family: 'Silkscreen', 'Arial Narrow', Arial, sans-serif;
-    color: rgb(0, 0, 0);
-    width: 100vw;
-    height: 100vh;
-    perspective: 1px;
-    transform-style: preserve-3d;
-    overflow-x: hidden;
-    overflow-y: scroll;
-    scrollbar-width: none;
-  }
-  body.loading {
-    overflow: hidden;
-  }
-  .top-bar {
-  width: 100%;
-  height: 50px;
-  background-color: black;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #111;
+  color: #fff;
+  font-family: var(--pixel);
+  perspective: 1px;
+  transform-style: preserve-3d;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+body.loading { overflow: hidden; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); outline-offset: 3px; }
+
+/* ---------- Top bar ---------- */
+.top-bar {
   position: relative;
-  top: 0;
-  left: 0;
   z-index: 10;
-  font-family: 'Silkscreen', 'Arial Narrow', Arial, sans-serif;
-  color: white;
+  min-height: 50px;
+  padding: 0 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 16px;
-  box-sizing: border-box; /* Ensures padding doesn't add extra width */
-}
-
-.top-bar-right {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.top-bar-right img {
-  height: 30px;
-  width: auto;
-  border: none;
-}
-
-
-.top-bar-left {
-  display: flex;
-  align-items: center;
-}
-
-.top-bar-title {
-  font-size: 1.5rem;
-}
-
-
-
-  .section1,.section2 {
-    width: 100%;
-    height:100vh;
-    position:relative;
-    transform-style: preserve-3d;
-  }
-  .section1::before {
-    content: "";
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    background: url("Img/Space\ Background.png") top center;
-    background-size: cover;
-    transform: translateZ(-1px) scale(4) translateY(-50px);
-  }
-  .section1 {
-    height: 50vh;
-  }
-  .section2 {
-    background-color: rgb(0, 0, 0);
-    padding-top: 1vw;
-    height:50vw;
-  }
-  .text {
-    top:30%;
-    left:50%;
-    position: absolute;
-    font-family: 'Franklin Gothic Heavy', 'Arial Narrow', Arial, sans-serif;
-    font-size: 12vw;
-    color: white;
-    text-shadow:
-  2px 2px 5px rgba(0, 0, 0, 0.3),
-  5px 5px 70px rgba(255, 255, 255, 0.5);
-    transform: scale(1,1.1) translate(-50%, 10%);
-  }
-  #loader-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: #111;
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 1;
-    transition: opacity 0.5s ease;
-  }
-  #loader-overlay.fade-out {
-    opacity: 0;
-  }
-  
-  #loader {
-    width: 300px;
-    height: 30px;
-    border: 2px solid rgb(255, 221, 0);
-    display: flex;
-    align-items: center;
-    background: #111;
-    box-shadow:
-    0 0 3px rgba(255, 221, 0, 0.5),
-    0 0 6px rgba(255, 221, 0, 0.4),
-    0 0 10px rgba(255, 221, 0, 0.3);
-  }
-  #loadingBar {
-    height: 100%;
-    width: 0;
-    background: rgb(255, 221, 0);
-    transition: width 2s ease-in-out;
-    box-shadow:
-    0 0 3px rgba(255, 221, 0, 0.5),
-    0 0 6px rgba(255, 221, 0, 0.4),
-    0 0 10px rgba(255, 221, 0, 0.3);
-  }
-  
-  #game {
-    display: none;
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-  
-  .pixel {
-    position: absolute;
-    width: 15px;
-    height: 15px;
-    background: rgb(255, 221, 0);
-    
-  }
-  
-  .ball {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: rgb(0, 183, 255);
-  }
-  .paddle {
-    position: absolute;
-    bottom: 10px;
-    width: 80px;
-    height: 12px;
-    background: rgb(255, 255, 255);
-    border-radius: 6px;
-  }
-  .headingtext {
-    color: white;font-size: 3rem; text-align: center; margin: 0% 0%; font-weight: 400; margin-bottom: 20vw;
-  }
-  .card-fan {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .card {
-        width: 20vw;
-        aspect-ratio: 1/1.4;
-        background: #fff;
-        position: absolute;
-        transform-origin: bottom center;
-        transform: translateX(-500px) scale(1); /* Start off-screen left */
-        transform-style: preserve-3d;
-        cursor: pointer;
-        opacity: 0;
-        transition: transform 0.6s ease, opacity 0.6s ease, z-index 0s;
-        border-radius: 10px; /* Add border-radius here */
-    }
-
-    .card .front, .card .back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      -moz-backface-visibility: hidden;
-      border-radius: 10px; /* Ensures both front and back have rounded corners */
-      overflow: hidden;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
-
-    .card .front {
-      background: white;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .card .front {
-      transform: rotateY(0deg);
-    }
-
-    .card .back {
-      transform: rotateY(180deg);
-    }
-    .card .front img,
-    .card .front video {
-      width: 100%;
-      height: 60%;
-      object-fit: cover;
-      transition: opacity 0.4s ease-in-out;
-      backface-visibility: hidden;
-      -moz-backface-visibility: hidden;
-    }
-
-    .card .front video {
-      opacity: 1;
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 1
-    }
-    .card .front img {
-        opacity: 1;
-        width: 100%;
-        object-fit: cover;
-        position: absolute; /* Position it absolutely inside the front container */
-        top: 0; /* Align the top of the image to the top of the container */
-        left: 0; /* Align the left of the image to the left of the container */
-        margin: 0; /* Ensure no margin is applied */
-        z-index: 3;
-    }
-
-    .card .front h3 {
-      margin: 10px 0 5px;
-      font-size: 1.5vw;
-      text-align: center;
-    }
-
-    .card .front p {
-      font-size: 1.2vw;
-      padding: 0 10px;
-      text-align: center;
-    }
-
-    .card .back {
-      background: #222;
-      color: white;
-      transform: rotateY(180deg);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      text-align: center;
-      font-size: 1.2vw;
-    }
-
-    /* Fan-in animation.
-       Each card carries its own --angle, --offset, --delay and --depth inline,
-       so a fan can hold any number of cards. Previously these were eight
-       hard-coded nth-child rules, which meant a fifth card stacked on top of
-       the first. */
-    .card-fan.fan-open .card {
-      opacity: 1;
-      z-index: var(--depth, 1);
-      transform: rotate(var(--angle, 0deg)) translateX(var(--offset, 0));
-      transition-delay: var(--delay, 0s);
-    }
-
-    /* Five-card fans need narrower cards to stay on screen. */
-    .card-fan[data-count="5"] .card {
-      width: 17vw;
-    }
-    @media (max-width: 900px) {
-      .card-fan[data-count="5"] .card { width: 26vw; }
-    }
-    @media (max-width: 600px) {
-      .card-fan[data-count="5"] .card { width: 31vw; }
-    }
-
-    /* Hover: scale and slightly lift */
-    .card:hover {
-      transform: scale(1.05) translateY(-10px) rotate(var(--angle)) translateX(var(--offset)) !important;
-      z-index: 5 !important;
-      transition: transform 0.3s ease;
-    }
-
-    /* Hover state: show video and hide image */
-    .card:hover .front img {
-      opacity: 0;
-    }
-
-    .card:hover .front video {
-      opacity: 1;
-      transition: opacity 0.4s ease-in-out;
-    }
-
-    /* Clicked (flip) */
-    .card.active {
-      transform: scale(1.2) rotateY(180deg) !important;
-      z-index: 100 !important;  /* Ensure the flipped card stays on top */
-      transition: transform 0.8s ease !important;
-      transition-delay: 0s !important;
-    }
-  @media (max-width: 900px) {
-    .card {
-      width: 30vw;
-    }
-    .card .front h3 {
-      margin: 1% 0;
-      font-size: 2vw
-    }
-  
-    .card .front p {
-      font-size:2vw;
-      margin: 0% 0%;
-    }
-    .card .back p{
-      font-size:2vw;
-    }
-    .headingtext{
-      margin-bottom: 30vw;
-    }
-    .section2 {
-      height: 80vw;
-    }
-  }
-  @media (max-width: 666px) {
-    .headingtext{
-      font-size: 2rem;
-    }
-    .card .back p{
-      font-size:2vw;
-    }
-  }
-  @media (max-width: 600px) {
-    .card {
-      width: 35vw;
-    }
-    .card .front h3 {
-      margin: 1% 0;
-      font-size: 3vw
-    }
-  
-    .card .front p {
-      font-size:2vw;
-      margin: 0% 0%;
-    }
-    .card .back p{
-      font-size:2vw;
-    }
-  }
-  @media (max-width: 500px) {
-    .section2 {
-      height: 120vw;
-    }
-  }
-
-/* Intro strip: who I am, and how to reach me. */
-.intro {
-  position: relative;
-  z-index: 2;
   background: #000;
-  color: #fff;
-  text-align: center;
-  padding: 28px 16px 36px;
 }
-.intro-line {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
-  line-height: 1.4;
+.top-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.top-nav a { color: #fff; text-decoration: none; font-size: 1rem; padding: 10px 0; }
+.top-nav a:hover { color: var(--yellow); }
+.top-icons { display: flex; align-items: center; gap: 15px; }
+.top-icons a { display: flex; }
+
+/* ---------- Header game ---------- */
+.section1 { position: relative; width: 100%; height: 50vh; transform-style: preserve-3d; }
+.section1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("Img/ui/space.webp") top center / cover;
+  image-rendering: pixelated;
+  transform: translateZ(-1px) scale(4) translateY(-50px);
 }
-.intro-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 18px;
-}
-.intro-links a {
-  color: rgb(255, 221, 0);
-  border: 2px solid rgb(255, 221, 0);
+#game { display: none; position: relative; width: 100%; height: 100%; overflow: hidden; }
+.pixel { position: absolute; background: var(--yellow); }
+.ball { position: absolute; border-radius: 50%; background: rgb(0, 183, 255); }
+.paddle { position: absolute; bottom: 10px; width: 80px; height: 12px; background: #fff; border-radius: 6px; }
+
+/* ---------- Intro, footer and buttons ---------- */
+.intro { position: relative; z-index: 2; background: #000; text-align: center; padding: 28px 16px 36px; }
+.intro-line { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.intro .links { margin-top: 18px; }
+.links a {
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
   padding: 10px 18px;
   text-decoration: none;
+  font-family: var(--pixel);
+  overflow-wrap: anywhere;
 }
-.intro-links a:hover,
-.intro-links a:focus-visible {
-  background: rgb(255, 221, 0);
+.links a:hover, .links a:focus-visible { background: var(--yellow); color: #000; }
+
+/* ---------- Sections ---------- */
+.deck, .plain { position: relative; background: #000; padding: 34px 0 10px; overflow: hidden; }
+h2 { margin: 0; font-size: 40px; font-weight: 400; text-align: center; }
+h3 { font-weight: 700; }
+.swipe { display: none; }
+
+/* ---------- Cards: a fan on wide screens ---------- */
+.card-fan {
+  --w: calc(19 * var(--u));      /* card width */
+  --gap: calc(19.6 * var(--u));  /* distance between cards */
+  --turn: 8deg;                  /* rotation per card */
+  --grow: 1.2;                   /* size of an opened card */
+  --lift: calc(3 * var(--u));
+  position: relative;
+  height: calc(39 * var(--u));
+  perspective: 1600px;
+}
+.card-fan[data-count="6"] {
+  --w: calc(14.6 * var(--u));
+  --gap: calc(14.8 * var(--u));
+  --turn: 6deg;
+  --grow: 1.56;
+  --lift: calc(8 * var(--u));
+}
+.card {
+  position: absolute;
+  top: calc(3 * var(--u));
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 1 / 1.4;
+  margin-left: calc(var(--w) / -2);
+  transform-origin: bottom center;
+  transform: translateX(-500px);
+  transform-style: preserve-3d;
+  opacity: 0;
+  cursor: pointer;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.card-fan.fan-open .card {
+  opacity: 1;
+  z-index: var(--depth);
+  transform: rotate(calc(var(--step) * var(--turn))) translateX(calc(var(--step) * var(--gap)));
+  transition-delay: var(--delay);
+}
+.card-fan.settled .card { transition-delay: 0s; }
+
+.card .front, .card .back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.card .front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
   color: #000;
+  text-align: center;
+  box-shadow: 0 0 0 1px #3a3a3a;  /* shows the edge of cards with a black picture */
+}
+.media { position: relative; flex: 0 0 58%; width: 100%; background: #000; }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media img { transition: opacity 0.4s ease; }
+.media.playing img { opacity: 0; }
+.card h3 { margin: calc(0.7 * var(--u)) 6px calc(0.3 * var(--u)); font-size: calc(1.15 * var(--v)); line-height: 1.2; }
+.card .tech { margin: 0; padding: 0 6px; font-family: var(--read); font-size: calc(0.92 * var(--v)); line-height: 1.3; }
+.flip {
+  margin: auto 0 calc(0.8 * var(--u));
+  padding: calc(0.25 * var(--u)) calc(0.9 * var(--u));
+  border: 2px solid #000;
+  background: none;
+  color: #000;
+  font-family: var(--pixel);
+  font-size: calc(0.85 * var(--v));
+  cursor: pointer;
+}
+.card:hover .flip { background: var(--yellow); }
+
+.card .back {
+  /* Text sizes are divided by --grow, so an opened card reads the same in every fan. */
+  --t: calc(var(--v) / var(--grow));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(1.1 * var(--t));
+  padding: calc(1.4 * var(--t));
+  background: #222;
+  color: #fff;
+  text-align: center;
+  font-family: var(--read);
+  font-size: calc(1.12 * var(--t));
+  line-height: 1.45;
+  visibility: hidden;
+  transform: rotateY(180deg);
+  transition: visibility 0s 0.4s;
+}
+.card .back p { margin: 0; }
+.card .back p a { color: var(--yellow); }
+.card .back .links { gap: calc(0.7 * var(--t)); }
+.card .back .links a { padding: calc(0.45 * var(--t)) calc(0.9 * var(--t)); font-size: calc(1.05 * var(--t)); }
+
+.card-fan.fan-open .card:hover {
+  z-index: 50;
+  transform: scale(1.05) translateY(-10px) rotate(calc(var(--step) * var(--turn))) translateX(calc(var(--step) * var(--gap)));
+  transition-duration: 0.3s;
+}
+.card-fan.fan-open .card.active {
+  z-index: 100;
+  transform: translateY(var(--lift)) scale(var(--grow)) rotateY(180deg);
+  transition: transform 0.7s ease;
+  transition-delay: 0s;
+}
+.card.active .back { visibility: visible; transition-delay: 0s; }
+
+/* ---------- Web projects ---------- */
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1120px;
+  margin: 30px auto 40px;
+  padding: 0 20px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 2px solid var(--yellow);
+  font-family: var(--read);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.panel h3 { margin: 0; font-family: var(--pixel); font-size: 24px; font-weight: 400; }
+.panel p { margin: 0; }
+.panel .tech { color: var(--yellow); font-size: 0.88rem; }
+.panel .links { margin-top: auto; justify-content: flex-start; }
+/* The first project has a video, so it takes the full width. */
+.panel .media { flex: none; aspect-ratio: 16 / 9; }
+@media (min-width: 760px) {
+  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 28px;
+  }
+  .panel.wide .media { grid-row: 1 / -1; align-self: center; }
+  .panel.wide > :not(.media) { grid-column: 2; }
+  .panel.wide h3 { grid-row: 1; }
+  .panel.wide .tech { grid-row: 2; }
+  .panel.wide .tech + p { grid-row: 3; }
 }
 
-/* Six-card fan. */
-.card-fan[data-count="6"] .card { width: 15vw; }
-/* The cards are narrower here, so shrink the back text and enlarge the flip
-   to match. A flipped card ends up the same size as in the other fans. */
-@media (min-width: 901px) {
-  .card-fan[data-count="6"] .card .back { font-size: 1.06vw; padding: 18px; }
-  .card-fan[data-count="6"] .card.active { transform: scale(1.36) rotateY(180deg) !important; }
+/* ---------- Experience ---------- */
+.jobs { list-style: none; max-width: 900px; margin: 26px auto 44px; padding: 0 20px; }
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  column-gap: 28px;
+  padding: 20px 0;
+  border-top: 2px solid #333;
+  font-family: var(--read);
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
-/* This card has no video, so its picture stays visible on hover. */
-.card:hover .front img.still { opacity: 1; }
-.card .back a { color: rgb(255, 221, 0); }
-@media (max-width: 900px) {
-  .card-fan[data-count="6"] .card { width: 24vw; }
+.job > * { grid-column: 2; margin: 0; }
+.job .when { grid-column: 1; grid-row: 1 / span 3; color: var(--yellow); }
+.job h3 { font-family: var(--pixel); font-size: 1rem; line-height: 1.4; font-weight: 400; }
+.job .where { color: #bbb; }
+.job ul { margin-top: 8px; padding-left: 20px; }
+.job li { margin-bottom: 4px; }
+.job li::marker { content: "\25AA  "; color: var(--yellow); }
+
+/* ---------- Loader ---------- */
+#loader-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; justify-content: center; align-items: center;
+  background: #111;
+  transition: opacity 0.3s ease;
 }
-@media (min-width: 601px) and (max-width: 900px) {
-  .card-fan[data-count="6"] .card .back p { font-size: 1.6vw; }
-  .card-fan[data-count="6"] .card.active { transform: scale(1.5) rotateY(180deg) !important; }
+#loader-overlay.fade-out { opacity: 0; }
+#loader { width: 300px; height: 30px; border: 2px solid var(--yellow); box-shadow: 0 0 8px rgba(255, 221, 0, 0.4); }
+#loadingBar { width: 0; height: 100%; background: var(--yellow); transition: width 0.45s ease-in-out; }
+
+/* ---------- Tablets and phones: a row of readable cards you swipe ---------- */
+@media (max-width: 1100px) {
+  html, body { height: auto; overflow: visible; }
+  body { width: auto; perspective: none; overflow-x: hidden; }
+  .section1 { height: 42vh; height: 42svh; min-height: 260px; overflow: hidden; }
+  .section1::before { transform: scale(2.2) translateY(6%); }
+  h2 { font-size: 32px; }
+  .deck, .plain { padding-top: 28px; }
+
+  .swipe { display: block; margin: 6px 0 0; text-align: center; color: #bbb; font-size: 0.85rem; }
+  .card-fan, .card-fan[data-count="6"] {
+    height: auto;
+    display: flex;
+    gap: 14px;
+    padding: 16px 20px 22px;
+    perspective: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .card-fan::-webkit-scrollbar { display: none; }
+  .card, .card-fan.fan-open .card, .card-fan.fan-open .card:hover, .card-fan.fan-open .card.active {
+    position: static;
+    flex: 0 0 min(82vw, 340px);
+    width: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    transform: none;
+    transition: none;
+    opacity: 1;
+    cursor: default;
+    scroll-snap-align: start;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #222;
+  }
+  .card .front, .card .back { position: static; border-radius: 0; transform: none; visibility: visible; }
+  .card .front { padding-bottom: 14px; }
+  .media { flex: none; aspect-ratio: 16 / 9; }
+  .card h3 { margin: 14px 12px 4px; font-size: 1rem; }
+  .card .tech { font-size: 0.85rem; }
+  .flip { display: none; }
+  .card .back {
+    flex: 1;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .card .back .links { justify-content: flex-start; gap: 10px; }
+  .card .back .links a { padding: 10px 14px; font-size: 0.9rem; }
 }
-@media (max-width: 600px) {
-  .card-fan[data-count="6"] .card { width: 29vw; }
+
+@media (max-width: 640px) {
+  .top-bar { flex-direction: column-reverse; padding: 10px 12px 6px; gap: 4px; }
+  .top-nav { justify-content: center; gap: 0 13px; }
+  .top-nav a { font-size: 0.8rem; padding: 10px 0; }
+  .top-icons { gap: 26px; }
+  h2 { font-size: 24px; }
+  .job { grid-template-columns: 1fr; }
+  .job > *, .job .when { grid-column: 1; grid-row: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card .back, .media img, #loadingBar, #loader-overlay { transition-duration: 0.01s !important; transition-delay: 0s !important; }
 }
