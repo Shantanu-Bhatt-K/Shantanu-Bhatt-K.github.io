@@ -128,7 +128,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgb(0, 183, 255); out
 .links a:hover, .links a:focus-visible { background: var(--yellow); color: #000; }
 
 /* ---------- Sections ---------- */
-.deck, .plain { position: relative; background: #000; padding: 34px 0 10px; overflow: hidden; }
+.deck { position: relative; background: #000; padding: 34px 0 10px; overflow: hidden; }
 h2 { margin: 0; font-size: 40px; font-weight: 400; text-align: center; }
 h3 { font-weight: 700; }
 .turn { display: none; }
@@ -247,48 +247,6 @@ h3 { font-weight: 700; }
 }
 .card.active .back { visibility: visible; transition-delay: 0s; }
 
-/* ---------- Web projects ---------- */
-.panels {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  max-width: 1120px;
-  margin: 30px auto 40px;
-  padding: 0 20px;
-}
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px;
-  border: 2px solid var(--yellow);
-  font-family: var(--read);
-  font-size: 1.4rem;
-  line-height: 1.15;
-}
-.panel h3 { margin: 0; font-family: var(--pixel); font-size: 24px; font-weight: 400; }
-.panel p { margin: 0; }
-.panel .tech { color: var(--yellow); }
-.panel .links { margin-top: auto; justify-content: flex-start; }
-/* The first project has a video, so it takes the full width. */
-.panel .media { flex: none; aspect-ratio: 16 / 9; }
-@media (min-width: 760px) {
-  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .panel.wide {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
-    column-gap: 28px;
-  }
-  .panel.wide .media { grid-row: 1 / -1; align-self: center; }
-  .panel.wide > :not(.media) { grid-column: 2; }
-  .panel.wide h3 { grid-row: 1; }
-  .panel.wide .tech { grid-row: 2; }
-  .panel.wide .tech + p { grid-row: 3; }
-  .panel.wide .links { grid-row: 4; align-self: end; }
-}
-
 /* ---------- Loader ---------- */
 #loader-overlay {
   position: fixed; inset: 0; z-index: 9999;
@@ -310,7 +268,7 @@ h3 { font-weight: 700; }
   .section1 { height: 42vh; height: 42svh; min-height: 260px; overflow: hidden; }
   .section1::before { transform: scale(2.2) translateY(6%); }
   h2 { font-size: 32px; }
-  .deck, .plain { padding-top: 28px; }
+  .deck { padding-top: 28px; }
 
   /* A hand of cards: script.js sets --d, how far each card is from the front
      (0 is the front card, 1 is the next one along), as you swipe. */

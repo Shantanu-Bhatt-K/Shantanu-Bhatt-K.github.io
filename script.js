@@ -37,8 +37,7 @@ function watchFans() {
 }
 
 // Clips load only when they are about to play: on hover on wide screens,
-// and for the front card of a hand on phones and tablets. The web project clip
-// plays when it is in view on every screen.
+// and for the front card of a hand on phones and tablets.
 // Each clip is drawn onto a canvas and its <video> never joins the page, so
 // browsers such as Opera don't put their own pop-out buttons over it.
 const clips = new Map();
@@ -84,16 +83,6 @@ function stopVideo(media) {
   video.pause();
   media.classList.remove("playing");
 }
-
-const inView = new IntersectionObserver((entries) => {
-  entries.forEach(({ intersectionRatio, target }) => {
-    if (lessMotion.matches) return;
-    if (intersectionRatio >= 0.7) playVideo(target);
-    else stopVideo(target);
-  });
-}, { threshold: [0, 0.7] });
-
-document.querySelectorAll(".panel .media").forEach(media => inView.observe(media));
 
 function setActive(card) {
   cards.forEach(c => {

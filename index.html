@@ -24,7 +24,7 @@
 
   <link rel="preload" href="fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="homestyle.css?v=12">
+  <link rel="stylesheet" href="homestyle.css?v=13">
   <noscript><style>#loader-overlay{display:none} .card{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -342,37 +342,82 @@
       </div>
     </section>
 
-    <section class="plain" id="web">
+    <section class="deck" id="web">
       <h2>Web Projects</h2>
-      <div class="panels">
-        <article class="panel wide">
-          <div class="media">
-            <img src="Img/cards/tellytaps.webp" width="960" height="540" alt="A television showing the question What is 7x8, and two phones with A, B, C and D buttons" loading="lazy" decoding="async">
-            <canvas data-video="Img/cards/tellytaps.mp4" width="960" height="540" aria-hidden="true"></canvas>
+      <div class="card-fan" data-count="4">
+        <article class="card" style="--step:-1.5; --depth:4; --delay:0.24s">
+          <div class="front">
+            <div class="media">
+              <img src="Img/cards/jebir.webp" width="640" height="520" alt="The home page of Jebir and Associates, with glass towers behind the company name" loading="lazy" decoding="async">
+              <canvas data-video="Img/cards/jebir.mp4" width="640" height="520" aria-hidden="true"></canvas>
+            </div>
+            <h3>Jebir &amp; Associates</h3>
+            <p class="tech">HTML, CSS, JavaScript</p>
+            <button class="flip" type="button" aria-expanded="false" aria-label="About Jebir &amp;amp; Associates">About</button>
           </div>
-          <h3>TellyTaps</h3>
-          <p class="tech">JavaScript, Node.js, Express, Socket.IO</p>
-          <p>A quiz party game for one TV and a room full of phones. The TV shows the questions, and players join and answer in their phone&rsquo;s browser, with nothing to install. The server runs the timer and the scoring, and keeps the right answer from the phones until the reveal. A player who drops out has 60 seconds to rejoin with their score.</p>
-          <div class="links">
-            <a href="https://github.com/Shantanu-Bhatt-K/TellyTaps">Code</a>
-          </div>
-        </article>
-        <article class="panel">
-          <h3>BoilerPlate</h3>
-          <p class="tech">TypeScript, Express 5, MongoDB</p>
-          <p>A reusable, documented server for starting new projects, with revocable logins, role-based access and rate limiting.</p>
-          <div class="links">
-            <a href="https://github.com/Shantanu-Bhatt-K/BoilerPlate">Code</a>
+          <div class="back">
+            <p>The company website of Jebir &amp; Associates, a consulting firm in London. I was a software engineer there. Someone else designed it, and I wrote the whole site by hand in HTML, CSS and JavaScript, then maintained it while I worked there.</p>
+            <div class="links">
+              <a href="https://www.jebir.co.uk">Visit site</a>
+            </div>
           </div>
         </article>
-        <article class="panel">
-          <h3>This website</h3>
-          <p class="tech">HTML, CSS, JavaScript</p>
-          <p>Written by hand with no framework. The header is a playable game of Breakout, with my name as the bricks. Move your mouse or finger over it to take the paddle.</p>
-          <div class="links">
-            <a href="https://github.com/Shantanu-Bhatt-K/Shantanu-Bhatt-K.github.io">Code</a>
+        <article class="card" style="--step:-0.5; --depth:3; --delay:0.16s">
+          <div class="front">
+            <div class="media">
+              <img src="Img/cards/tellytaps.webp" width="640" height="520" alt="A television showing the question What is 7x8, and two phones with A, B, C and D buttons" loading="lazy" decoding="async">
+              <canvas data-video="Img/cards/tellytaps.mp4" width="640" height="520" aria-hidden="true"></canvas>
+            </div>
+            <h3>TellyTaps</h3>
+            <p class="tech">JavaScript, Node.js, Socket.IO</p>
+            <button class="flip" type="button" aria-expanded="false" aria-label="About TellyTaps">About</button>
+          </div>
+          <div class="back">
+            <p>A quiz party game for one TV and a room full of phones. Players join and answer in their phone&rsquo;s browser, with nothing to install. The server runs the timer and scoring, and keeps the answer from the phones until the reveal. A player who drops out has 60 seconds to rejoin with their score.</p>
+            <div class="links">
+              <a href="https://github.com/Shantanu-Bhatt-K/TellyTaps">Code</a>
+            </div>
           </div>
         </article>
+        <article class="card" style="--step:0.5; --depth:2; --delay:0.08s">
+          <div class="front">
+            <div class="media">
+              <img src="Img/cards/boilerplate.webp" width="640" height="520" alt="Server responses: a login accepted, an old session refused, and repeated wrong passwords blocked" loading="lazy" decoding="async">
+              <canvas data-video="Img/cards/boilerplate.mp4" width="640" height="520" aria-hidden="true"></canvas>
+            </div>
+            <h3>BoilerPlate</h3>
+            <p class="tech">TypeScript, Express 5, MongoDB</p>
+            <button class="flip" type="button" aria-expanded="false" aria-label="About BoilerPlate">About</button>
+          </div>
+          <div class="back">
+            <p>A reusable, documented server for starting new projects, with logins that can be revoked, role-based access and rate limiting. The clip shows its real replies: after logging out, the old session is refused, and too many wrong passwords get blocked.</p>
+            <div class="links">
+              <a href="https://github.com/Shantanu-Bhatt-K/BoilerPlate">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" style="--step:1.5; --depth:1; --delay:0.00s">
+          <div class="front">
+            <div class="media">
+              <img src="Img/cards/this-website.webp" width="640" height="520" alt="The header of this website, with the name Shantanu Bhatt as bricks in a game of Breakout" loading="lazy" decoding="async">
+              <canvas data-video="Img/cards/this-website.mp4" width="640" height="520" aria-hidden="true"></canvas>
+            </div>
+            <h3>This Website</h3>
+            <p class="tech">HTML, CSS, JavaScript</p>
+            <button class="flip" type="button" aria-expanded="false" aria-label="About This Website">About</button>
+          </div>
+          <div class="back">
+            <p>Written by hand with no framework. The header is a playable game of Breakout, with my name as the bricks. Move your mouse or finger over it to take the paddle.</p>
+            <div class="links">
+              <a href="https://github.com/Shantanu-Bhatt-K/Shantanu-Bhatt-K.github.io">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="turn">
+        <button type="button" data-by="-1" aria-label="Previous card">&lt;</button>
+        <span aria-live="polite">1 / 4</span>
+        <button type="button" data-by="1" aria-label="Next card">&gt;</button>
       </div>
     </section>
 
@@ -382,6 +427,6 @@
     <div id="loader"><div id="loadingBar"></div></div>
   </div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
