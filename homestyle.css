@@ -145,7 +145,8 @@ h3 { font-weight: 700; }
   height: calc(33 * var(--u));
   perspective: 1600px;
 }
-/* Six cards reach further round, so the outer ones hang lower. */
+/* More cards reach further round, so the outer ones hang lower. */
+.card-fan[data-count="5"] { height: calc(36 * var(--u)); }
 .card-fan[data-count="6"] { height: calc(39 * var(--u)); }
 .card {
   position: absolute;
@@ -268,7 +269,7 @@ h3 { font-weight: 700; }
 
   /* A hand of cards: script.js sets --d, how far each card is from the front
      (0 is the front card, 1 is the next one along), as you swipe. */
-  .card-fan, .card-fan[data-count="6"] {
+  .card-fan, .card-fan[data-count] {
     --w: min(74vw, 320px);
     --grow: 1.06;
     height: calc(var(--w) * 1.4 + 44px);

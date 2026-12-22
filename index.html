@@ -24,7 +24,7 @@
 
   <link rel="preload" href="fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="homestyle.css?v=16">
+  <link rel="stylesheet" href="homestyle.css?v=17">
   <noscript><style>#loader-overlay{display:none} .card{opacity:1!important}</style></noscript>
 </head>
 <body>
@@ -301,8 +301,8 @@
 
     <section class="deck" id="shaders">
       <h2>Shaders and Rendering</h2>
-      <div class="card-fan" data-count="4">
-        <article class="card" style="--step:-1.5; --depth:4; --delay:0.24s">
+      <div class="card-fan" data-count="5">
+        <article class="card" style="--step:-2; --depth:5; --delay:0.32s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/spider-web.webp" width="764" height="430" alt="A generated spider web stretched across the corner of a room" loading="lazy" decoding="async">
@@ -319,7 +319,24 @@
             </div>
           </div>
         </article>
-        <article class="card" style="--step:-0.5; --depth:3; --delay:0.16s">
+        <article class="card" style="--step:-1; --depth:4; --delay:0.24s">
+          <div class="front">
+            <div class="media">
+              <img src="Img/cards/cave-generator.webp" width="640" height="492" alt="A generated cave network with thin tunnels joining larger chambers" loading="lazy" decoding="async">
+              <canvas data-video="Img/cards/cave-generator.mp4" width="640" height="492" aria-hidden="true"></canvas>
+            </div>
+            <h3>Cave Generator</h3>
+            <p class="tech">Unity, HLSL compute</p>
+            <button class="flip" type="button" aria-expanded="false" aria-label="About Cave Generator">About</button>
+          </div>
+          <div class="back">
+            <p>My Master&rsquo;s thesis: a Unity tool that generates cave networks. Perlin noise shapes the chambers, Perlin worms dig the tunnels between them, and Marching Cubes turns the result into a mesh. With compute shaders, a cave takes 1,133 ms instead of 18,502 ms on a single CPU thread, 16x faster.</p>
+            <div class="links">
+              <a href="https://github.com/Shantanu-Bhatt-K/3D-Cave-Generation/tree/dev">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" style="--step:0; --depth:3; --delay:0.16s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/fur-grass.webp" width="764" height="430" alt="A furry ball rolling between two slopes under a cloudy sky" loading="lazy" decoding="async">
@@ -336,7 +353,7 @@
             </div>
           </div>
         </article>
-        <article class="card" style="--step:0.5; --depth:2; --delay:0.08s">
+        <article class="card" style="--step:1; --depth:2; --delay:0.08s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/comic-print.webp" width="765" height="430" alt="A toy castle drawn with ink outlines and printed dots" loading="lazy" decoding="async">
@@ -353,7 +370,7 @@
             </div>
           </div>
         </article>
-        <article class="card" style="--step:1.5; --depth:1; --delay:0.00s">
+        <article class="card" style="--step:2; --depth:1; --delay:0.00s">
           <div class="front">
             <div class="media">
               <img src="Img/cards/water-clean.webp" width="764" height="430" alt="Blue ocean waves with foam on the crests" loading="lazy" decoding="async">
@@ -373,7 +390,7 @@
       </div>
       <div class="turn">
         <button type="button" data-by="-1" aria-label="Previous card">&lt;</button>
-        <span aria-live="polite">1 / 4</span>
+        <span aria-live="polite">1 / 5</span>
         <button type="button" data-by="1" aria-label="Next card">&gt;</button>
       </div>
     </section>
