@@ -253,27 +253,6 @@ h3 { font-weight: 700; }
   .panel.wide .links { grid-row: 4; align-self: end; }
 }
 
-/* ---------- Experience ---------- */
-.jobs { list-style: none; max-width: 900px; margin: 26px auto 44px; padding: 0 20px; }
-.job {
-  position: relative;
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  column-gap: 28px;
-  padding: 20px 0;
-  border-top: 2px solid #333;
-  font-family: var(--read);
-  font-size: 1.4rem;
-  line-height: 1.15;
-}
-.job > * { grid-column: 2; margin: 0; }
-.job .when { grid-column: 1; grid-row: 1 / span 3; color: var(--yellow); }
-.job h3 { font-family: var(--pixel); font-size: 1rem; line-height: 1.4; font-weight: 400; }
-.job .where { color: #bbb; }
-.job ul { margin-top: 8px; padding-left: 20px; }
-.job li { margin-bottom: 4px; }
-.job li::marker { content: "\25AA  "; color: var(--yellow); }
-
 /* ---------- Loader ---------- */
 #loader-overlay {
   position: fixed; inset: 0; z-index: 9999;
@@ -358,8 +337,6 @@ h3 { font-weight: 700; }
 
 @media (max-width: 640px) {
   h2 { font-size: 24px; }
-  .job { grid-template-columns: 1fr; }
-  .job > *, .job .when { grid-column: 1; grid-row: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
