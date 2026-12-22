@@ -169,6 +169,10 @@ h3 { font-weight: 700; }
   transition-delay: var(--delay);
 }
 .card-fan.settled .card { transition-delay: 0s; }
+/* Let the cards finish dealing before the mouse can lift or flip one. */
+@media (min-width: 1101px) {
+  .card-fan:not(.settled) .card { pointer-events: none; }
+}
 
 .card .front, .card .back {
   position: absolute;
